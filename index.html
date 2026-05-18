@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NONOO & MOMOO | Official</title>
+  <meta name="description" content="NONOO & MOMOO - 原创治愈系潮玩IP。双生角色，搪胶毛绒盲盒收藏。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== DESIGN SYSTEM ===================== */
+    :root {
+      --bg: #0a0908;
+      --bg-card: #131210;
+      --bg-elevated: #1a1816;
+      --fg: #f2ede8;
+      --fg-muted: #8a8279;
+      --fg-dim: #5a5550;
+      --primary: #c8956c;
+      --primary-light: #e0b08a;
+      --primary-dark: #8f6040;
+      --rose: #c87d8a;
+      --border: #2a2520;
+      --border-light: #3a3530;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+
+      --shadow-warm: 0 20px 60px -15px rgba(200, 149, 108, 0.2);
+      --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --radius: 16px;
+      --radius-sm: 8px;
+
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===================== RESET ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    ::selection {
+      background: rgba(200, 149, 108, 0.3);
+      color: var(--fg);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ===================== UTILITIES ===================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hover-lift {
+      transition: var(--transition);
+    }
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-warm);
+    }
+
+    /* ===================== NAV ===================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 0;
+      transition: var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(10, 9, 8, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(200, 149, 108, 0.08);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--fg-muted);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-cta {
+      font-size: 0.8rem;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid rgba(200, 149, 108, 0.4);
+      border-radius: 100px;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 50%, rgba(200, 149, 108, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 80%, rgba(200, 125, 138, 0.04) 0%, transparent 50%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 968px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-text { order: 2; }
+      .hero-visual { order: 1; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 2rem;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--fg-muted);
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    @media (max-width: 968px) {
+      .hero-subtitle { margin: 0 auto 2.5rem; }
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 968px) {
+      .hero-actions { justify-content: center; }
+    }
+    .btn-primary {
+      padding: 0.9rem 2.2rem;
+      background: var(--primary);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 100px;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--shadow-warm);
+      transform: scale(1.05);
+    }
+    .btn-outline {
+      padding: 0.9rem 2.2rem;
+      border: 1px solid var(--border-light);
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 100px;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-image-glow {
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, rgba(200, 149, 108, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-image {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .hero-float-card {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-sm);
+      animation: float 7s ease-in-out infinite 1s;
+    }
+    .hero-float-card small {
+      font-size: 0.65rem;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .hero-float-card p {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--fg-dim);
+    }
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--fg-dim), transparent);
+    }
+
+    /* ===================== SECTION COMMON ===================== */
+    section { padding: 8rem 0; position: relative; }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      margin-top: 0.8rem;
+      line-height: 1.1;
+    }
+    .section-desc {
+      color: var(--fg-muted);
+      margin-top: 1rem;
+      max-width: 500px;
+      font-size: 0.95rem;
+    }
+
+    /* ===================== CHARACTERS ===================== */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .characters-grid { grid-template-columns: 1fr; max-width: 400px; }
+    }
+    .char-card {
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .char-card-glow {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .char-card:hover .char-card-glow { opacity: 1; }
+    .char-img {
+      width: 180px;
+      height: auto;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      transition: transform 0.5s ease;
+    }
+    .char-card:hover .char-img { transform: scale(1.05); }
+    .char-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .char-divider {
+      width: 30px;
+      height: 2px;
+      margin: 0.8rem auto;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      line-height: 1.7;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .char-tags {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .char-tag {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+    }
+
+    /* ===================== COLLECTION ===================== */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 768px) { .collection-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .product-card:hover .product-image-wrap img { transform: scale(1.06); }
+    .product-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary);
+      color: var(--bg);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      border-radius: 100px;
+    }
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 9, 8, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-overlay span {
+      padding: 0.6rem 1.5rem;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 100px;
+      transform: translateY(10px);
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-overlay span { transform: translateY(0); }
+    .product-info {
+      padding: 1.5rem;
+    }
+    .product-info small {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+    .product-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 0.3rem;
+    }
+    .product-info p {
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Marquee */
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 0;
+      margin-top: 5rem;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--border-light);
+      white-space: nowrap;
+      padding: 0 1.5rem;
+    }
+    .marquee-dot {
+      color: rgba(200, 149, 108, 0.3);
+      padding: 0 0.5rem;
+    }
+
+    /* ===================== STORY ===================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 968px) { .story-grid { grid-template-columns: 1fr; } }
+    .story-image-wrap {
+      position: relative;
+    }
+    .story-image-glow {
+      position: absolute;
+      inset: -10%;
+      background: rgba(200, 149, 108, 0.04);
+      border-radius: 30px;
+      filter: blur(30px);
+    }
+    .story-image {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .story-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .story-stat-label {
+      font-size: 0.7rem;
+      color: var(--fg-muted);
+      margin-top: 0.3rem;
+    }
+    .story-text { display: flex; flex-direction: column; gap: 1.5rem; }
+    .story-text p {
+      color: var(--fg-muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .value-card {
+      padding: 1.2rem;
+    }
+    .value-icon {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .value-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .value-desc {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+    }
+
+    /* ===================== NEWSLETTER ===================== */
+    .newsletter-wrap {
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter-glow {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 300px;
+      background: rgba(200, 149, 108, 0.04);
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.8rem;
+      max-width: 400px;
+      margin: 2rem auto 0;
+    }
+    @media (max-width: 600px) { .newsletter-form { flex-direction: column; } }
+    .newsletter-input {
+      flex: 1;
+      padding: 0.8rem 1.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--fg);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .newsletter-input:focus { border-color: var(--primary); }
+    .newsletter-input::placeholder { color: var(--fg-dim); }
+    .newsletter-btn {
+      padding: 0.8rem 2rem;
+      background: var(--primary);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 100px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .newsletter-btn:hover { box-shadow: var(--shadow-warm); transform: scale(1.05); }
+    .newsletter-success {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.6rem 1.5rem;
+      border-radius: 100px;
+      background: rgba(200, 149, 108, 0.1);
+      border: 1px solid rgba(200, 149, 108, 0.2);
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+    .newsletter-success.show { display: inline-flex; }
+    .newsletter-note {
+      font-size: 0.7rem;
+      color: var(--fg-dim);
+      margin-top: 1rem;
+    }
+
+    /* ===================== CAROUSEL ===================== */
+    .carousel-section { padding: 6rem 0; position: relative; overflow: hidden; }
+    .carousel-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+    .carousel-upload-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.5rem; border: 1px solid var(--border-light);
+      border-radius: 100px; font-size: 0.8rem; color: var(--fg-muted);
+      transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;
+    }
+    .carousel-upload-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .carousel-upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .carousel-wrap { position: relative; border-radius: var(--radius); overflow: hidden; }
+    .carousel-track {
+      display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .carousel-slide {
+      min-width: 100%; aspect-ratio: 16/7; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-elevated);
+    }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-empty {
+      color: var(--fg-dim); font-size: 0.9rem; text-align: center; padding: 2rem;
+    }
+    .carousel-empty p:first-child { font-size: 2rem; margin-bottom: 0.5rem; }
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(10,9,8,0.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); color: var(--fg);
+      font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); z-index: 5;
+    }
+    .carousel-btn:hover { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+    .carousel-btn.prev { left: 1rem; }
+    .carousel-btn.next { right: 1rem; }
+    .carousel-dots {
+      display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.2rem;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border-light); transition: var(--transition); cursor: pointer;
+    }
+    .carousel-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+    .carousel-counter {
+      position: absolute; bottom: 1rem; right: 1.5rem;
+      font-size: 0.7rem; color: var(--fg-muted);
+      background: rgba(10,9,8,0.6); padding: 0.3rem 0.8rem;
+      border-radius: 100px; backdrop-filter: blur(8px);
+    }
+
+    /* Product page button */
+    .product-page-btn {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 1rem 2.5rem; background: var(--primary); color: var(--bg);
+      font-weight: 600; font-size: 0.95rem; border-radius: 100px;
+      transition: var(--transition); margin-top: 2rem;
+    }
+    .product-page-btn:hover { transform: scale(1.05); box-shadow: var(--shadow-warm); }
+    .product-page-btn svg { transition: transform 0.3s; }
+    .product-page-btn:hover svg { transform: translateX(4px); }
+
+    /* Xiaohongshu floating button */
+    .xhs-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.5rem; background: #ff2442; color: #fff;
+      font-size: 0.85rem; font-weight: 600; border-radius: 100px;
+      box-shadow: 0 4px 20px rgba(255,36,66,0.4); transition: var(--transition);
+    }
+    .xhs-float:hover { transform: scale(1.08); box-shadow: 0 6px 30px rgba(255,36,66,0.5); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      margin-top: 0.8rem;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .footer-social {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--fg-muted);
+      transition: var(--transition);
+    }
+    .footer-social:hover { color: var(--primary); border-color: var(--primary); }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      padding: 0.3rem 0;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--fg-dim);
+    }
+    @media (max-width: 768px) {
+      .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">N&M</div>
+          NONOO & MOMOO
+        </a>
+        <ul class="nav-links">
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="story.html">Story</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="collection.html" class="nav-cta">SHOP NOW</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="glow" style="width:500px;height:500px;top:20%;left:20%;background:rgba(200,149,108,0.06)"></div>
+    <div class="glow" style="width:350px;height:350px;bottom:20%;right:20%;background:rgba(200,125,138,0.04)"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            NOW AVAILABLE AT TOPTOY
+          </div>
+          <h1>
+            NONOO<br/>
+            <span class="text-gradient">&</span><br/>
+            MOMOO
+          </h1>
+          <p class="hero-subtitle">
+            双生治愈系潮玩IP。一个冷酷，一个温柔。<br/>
+            陪伴是最长情的告白。
+          </p>
+          <div class="hero-actions">
+            <a href="collection.html" class="btn-primary">探索系列</a>
+            <a href="story.html" class="btn-outline">品牌故事</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <div class="hero-image-glow"></div>
+            <img src="images/nm_02.jpg" alt="Nonoo and Momoo" class="hero-image" />
+            <div class="hero-float-card glass-card">
+              <small>角落旅行日记</small>
+              <p>CORNER TRAVEL DIARY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ CAROUSEL / GALLERY ============ -->
+  <section class="carousel-section" id="gallery">
+    <div class="container">
+      <div class="carousel-header">
+        <div>
+          <span class="section-label" style="font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--primary);font-weight:500">GALLERY</span>
+          <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:700;margin-top:0.5rem">精选图集</h2>
+        </div>
+        <label class="carousel-upload-btn">
+          <input type="file" accept="image/*" multiple id="carousel-upload" />
+          📷 上传图片
+        </label>
+      </div>
+
+      <div class="carousel-wrap glass-card">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Slides rendered by JS -->
+        </div>
+        <button class="carousel-btn prev" id="carousel-prev">‹</button>
+        <button class="carousel-btn next" id="carousel-next">›</button>
+        <div class="carousel-counter" id="carousel-counter"></div>
+      </div>
+      <div class="carousel-dots" id="carousel-dots"></div>
+
+      <!-- Go to Product Page -->
+      <div style="text-align:center;margin-top:3rem">
+        <a href="products.html" class="product-page-btn">
+          进入产品页面
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p style="font-size:0.8rem;color:var(--fg-dim);margin-top:0.8rem">上传产品图片、查看与发布评论</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHARACTERS ============ -->
+  <section id="characters">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center">
+        <span class="section-label">MEET THE DUO</span>
+        <h2 class="section-title">双生角色</h2>
+        <p class="section-desc" style="margin:1rem auto 0">性格迥异却彼此治愈的双生组合，诠释陪伴与羁绊的力量</p>
+      </div>
+
+      <div class="characters-grid">
+        <!-- Nonoo -->
+        <div class="char-card glass-card reveal hover-lift">
+          <div class="char-card-glow" style="background:rgba(200,149,108,0.15)"></div>
+          <img src="images/nm_03.png" alt="Nonoo" class="char-img" />
+          <h3 class="char-name">NONOO</h3>
+          <div class="char-divider" style="background:var(--primary)"></div>
+          <p class="char-desc">
+            外冷内热的黑色小犬。头顶小犄角，面部表情略带严肃，却总在关键时刻展现温柔。沉默寡言但内心世界丰富。
+          </p>
+          <div class="char-tags">
+            <span class="char-tag">冷静</span>
+            <span class="char-tag">内敛</span>
+            <span class="char-tag">守护者</span>
+          </div>
+        </div>
+
+        <!-- Momoo -->
+        <div class="char-card glass-card reveal hover-lift" style="transition-delay:0.2s">
+          <div class="char-card-glow" style="background:rgba(200,125,138,0.12)"></div>
+          <img src="images/nm_04.png" alt="Momoo" class="char-img" />
+          <h3 class="char-name">MOMOO</h3>
+          <div class="char-divider" style="background:var(--rose)"></div>
+          <p class="char-desc">
+            开朗友善的粉色小熊。毛绒绒的外表下藏着无限热情，总能用温暖的笑容融化一切。乐观且充满好奇心。
+          </p>
+          <div class="char-tags">
+            <span class="char-tag">温柔</span>
+            <span class="char-tag">治愈</span>
+            <span class="char-tag">冒险家</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section id="collection">
+    <div class="container">
+      <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div>
+          <span class="section-label">LATEST DROP</span>
+          <h2 class="section-title">产品系列</h2>
+        </div>
+        <a href="collection.html" style="font-size:0.8rem;color:var(--fg-muted);letter-spacing:0.1em">VIEW ALL →</a>
+      </div>
+
+      <div class="collection-grid">
+        <a href="collection.html" class="product-card glass-card reveal hover-lift" style="display:block">
+          <div class="product-image-wrap">
+            <img src="images/nm_05.jpg" alt="角落旅行日记盲盒系列" />
+            <span class="product-tag">NEW</span>
+            <div class="product-overlay"><span>了解更多</span></div>
+          </div>
+          <div class="product-info">
+            <small>CORNER TRAVEL DIARY</small>
+            <h3>角落旅行日记</h3>
+            <p>首套搪胶毛绒盲盒系列，6款基础版+2款稀有版，约11cm高度</p>
+          </div>
+        </a>
+
+        <a href="collection.html" class="product-card glass-card reveal hover-lift" style="display:block;transition-delay:0.15s">
+          <div class="product-image-wrap">
+            <img src="images/nm_07.png" alt="限定配饰系列" />
+            <span class="product-tag">HOT</span>
+            <div class="product-overlay"><span>了解更多</span></div>
+          </div>
+          <div class="product-info">
+            <small>ACCESSORY COLLECTION</small>
+            <h3>限定配饰系列</h3>
+            <p>亚克力挂件、串珠手链，随身携带的治愈陪伴</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Marquee -->
+      <div class="marquee reveal">
+        <div class="marquee-track">
+          <span class="marquee-item">VINYL<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">PLUSH<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">BLIND BOX<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">LIMITED<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">COLLECTIBLE<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">ART TOY<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">NONOO<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">MOMOO<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">VINYL<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">PLUSH<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">BLIND BOX<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">LIMITED<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">COLLECTIBLE<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">ART TOY<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">NONOO<span class="marquee-dot">·</span></span>
+          <span class="marquee-item">MOMOO<span class="marquee-dot">·</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="reveal">
+          <div class="story-image-wrap">
+            <div class="story-image-glow"></div>
+            <img src="images/nm_06.jpg" alt="NONOO & MOMOO Lifestyle" class="story-image" />
+          </div>
+          <div class="story-stats">
+            <div><p class="story-stat-num">2</p><p class="story-stat-label">双生角色</p></div>
+            <div><p class="story-stat-num">8</p><p class="story-stat-label">盲盒款式</p></div>
+            <div><p class="story-stat-num">∞</p><p class="story-stat-label">治愈能量</p></div>
+          </div>
+        </div>
+
+        <div class="story-text reveal" style="transition-delay:0.2s">
+          <span class="section-label">BRAND STORY</span>
+          <h2 class="section-title">陪伴是<br/><span class="text-gradient">最长情的告白</span></h2>
+          <p>Nonoo与Momoo诞生于一位当代插画艺术家之手。设计师以"陪伴"与"治愈"为核心，创造了这对性格截然不同却彼此补充的双生角色。</p>
+          <p>Nonoo外冷内热，沉默寡言却总在关键时刻伸出援手；Momoo开朗友善，用无尽的热情温暖身边每一个人。他们的关系如同我们生活中最珍贵的友谊——不必言语，却彼此懂得。</p>
+          <p>从搪胶手办到毛绒盲盒，每一件产品都承载着这份治愈的初心。</p>
+
+          <div class="values-grid">
+            <div class="value-card glass-card">
+              <div class="value-icon">✦</div>
+              <p class="value-title">原创设计</p>
+              <p class="value-desc">独立工作室精心创作</p>
+            </div>
+            <div class="value-card glass-card">
+              <div class="value-icon">◈</div>
+              <p class="value-title">搪胶+毛绒</p>
+              <p class="value-desc">复合工艺精细制作</p>
+            </div>
+            <div class="value-card glass-card">
+              <div class="value-icon">◉</div>
+              <p class="value-title">故事驱动</p>
+              <p class="value-desc">每款都有独立叙事</p>
+            </div>
+            <div class="value-card glass-card">
+              <div class="value-icon">◊</div>
+              <p class="value-title">收藏价值</p>
+              <p class="value-desc">隐藏款稀有编号</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section id="shop">
+    <div class="container">
+      <div class="newsletter-wrap glass-card reveal">
+        <div class="newsletter-glow"></div>
+        <div style="position:relative;z-index:1">
+          <span class="section-label">JOIN THE COMMUNITY</span>
+          <h2 class="section-title" style="margin-top:0.8rem">成为第一个知道新品发售的人</h2>
+          <p style="color:var(--fg-muted);margin-top:0.8rem;font-size:0.9rem">订阅我们的通讯，获取新品发售通知、限定款预告及独家幕后花絮</p>
+
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="输入你的邮箱地址" required />
+            <button type="submit" class="newsletter-btn">订阅</button>
+          </form>
+          <div class="newsletter-success" id="newsletter-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            订阅成功，感谢你的关注！
+          </div>
+          <p class="newsletter-note">我们尊重你的隐私，随时可以取消订阅</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>NONOO & MOMOO</h3>
+          <p>原创治愈系潮玩IP。以搪胶与毛绒复合工艺，为每一位收藏者带来被陪伴的温暖。</p>
+          <div class="footer-socials">
+            <a href="https://www.xiaohongshu.com/user/profile/66ec0238000000001d021da4?xsec_token=ABXmY-b9oFro4HNg7mrLTJSrVDsGzKxkB6KI2ijoHmPBc=&xsec_source=pc_search" target="_blank" class="footer-social" style="border-color:rgba(255,36,66,0.4);color:#ff2442">小红书</a>
+            <a href="#" class="footer-social">微博</a>
+            <a href="#" class="footer-social">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>探索</h4>
+          <a href="collection.html">全部系列</a>
+          <a href="story.html">品牌故事</a>
+          <a href="products.html">产品展示</a>
+          <a href="contact.html">合作洽谈</a>
+        </div>
+        <div class="footer-col">
+          <h4>购买</h4>
+          <a href="https://www.toptoy.cn" target="_blank">TOPTOY门店</a>
+          <a href="products.html">线上商城</a>
+          <a href="contact.html">授权经销商</a>
+          <a href="contact.html">售后服务</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 NONOO & MOMOO. All rights reserved.</span>
+        <span>Designed with care. Crafted with soul.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Xiaohongshu floating button -->
+  <a href="https://www.xiaohongshu.com/user/profile/66ec0238000000001d021da4?xsec_token=ABXmY-b9oFro4HNg7mrLTJSrVDsGzKxkB6KI2ijoHmPBc=&xsec_source=pc_search" target="_blank" class="xhs-float">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm-2-8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+    小红书
+  </a>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Newsletter form
+    const form = document.getElementById('newsletter-form');
+    const success = document.getElementById('newsletter-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      success.classList.add('show');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ============ CAROUSEL ============
+    (function() {
+      const STORAGE_KEY = 'nm_gallery';
+      const track = document.getElementById('carousel-track');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const dotsWrap = document.getElementById('carousel-dots');
+      const counter = document.getElementById('carousel-counter');
+      const uploadInput = document.getElementById('carousel-upload');
+
+      // Default images from local folder
+      const defaultImages = [
+        'images/nm_02.jpg',
+        'images/nm_05.jpg',
+        'images/nm_06.jpg',
+        'images/nm_03.png',
+        'images/nm_04.png',
+        'images/nm_07.png'
+      ];
+
+      let currentIndex = 0;
+      let autoTimer = null;
+
+      function getGallery() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch { return []; }
+      }
+
+      function saveGallery(arr) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      }
+
+      function getAllSlides() {
+        const uploaded = getGallery();
+        // Combine default + uploaded
+        return defaultImages.concat(uploaded);
+      }
+
+      function render() {
+        const slides = getAllSlides();
+        track.innerHTML = '';
+        dotsWrap.innerHTML = '';
+
+        if (slides.length === 0) {
+          track.innerHTML = '<div class="carousel-slide"><div class="carousel-empty"><p>📷</p><p>点击上方按钮上传图片</p></div></div>';
+          counter.textContent = '';
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+          return;
+        }
+
+        prevBtn.style.display = '';
+        nextBtn.style.display = '';
+
+        slides.forEach((src, i) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Gallery image ' + (i + 1);
+          img.loading = 'lazy';
+          slide.appendChild(img);
+          track.appendChild(slide);
+
+          const dot = document.createElement('div');
+          dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
+          dot.addEventListener('click', () => goTo(i));
+          dotsWrap.appendChild(dot);
+        });
+
+        goTo(currentIndex);
+      }
+
+      function goTo(index) {
+        const slides = getAllSlides();
+        if (slides.length === 0) return;
+        currentIndex = ((index % slides.length) + slides.length) % slides.length;
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+        counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+
+        // Update dots
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+
+        resetAutoPlay();
+      }
+
+      function next() { goTo(currentIndex + 1); }
+      function prev() { goTo(currentIndex - 1); }
+
+      function resetAutoPlay() {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = setInterval(next, 5000);
+      }
+
+      // Event listeners
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      // Upload handler
+      uploadInput.addEventListener('change', function(e) {
+        const files = Array.from(e.target.files);
+        if (!files.length) return;
+
+        // Filter valid image files (check type + extension fallback)
+        const imageExts = ['jpg','jpeg','png','gif','webp','bmp','svg'];
+        const imageFiles = files.filter(f => {
+          if (f.type && f.type.startsWith('image/')) return true;
+          const ext = f.name.split('.').pop().toLowerCase();
+          return imageExts.includes(ext);
+        });
+        if (!imageFiles.length) return;
+
+        const gallery = getGallery();
+        let loaded = 0;
+        const total = imageFiles.length;
+
+        imageFiles.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            // Compress large images via canvas
+            const img = new Image();
+            img.onload = function() {
+              let w = img.width, h = img.height;
+              const MAX = 1200;
+              if (w > MAX || h > MAX) {
+                const ratio = Math.min(MAX / w, MAX / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              const compressed = canvas.toDataURL('image/jpeg', 0.8);
+              gallery.push(compressed);
+              loaded++;
+              if (loaded === total) {
+                try {
+                  saveGallery(gallery);
+                } catch(err) {
+                  alert('图片过大，浏览器存储空间不足，请上传更小的图片');
+                }
+                currentIndex = defaultImages.length + gallery.length - 1;
+                render();
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+        // Reset input so same file can be re-selected
+        uploadInput.value = '';
+      });
+
+      // Touch/swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      track.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      track.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          diff > 0 ? next() : prev();
+        }
+      }, { passive: true });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') prev();
+        if (e.key === 'ArrowRight') next();
+      });
+
+      // Init
+      render();
+      resetAutoPlay();
+    })();
+  </script>
+</body>
+</html>
